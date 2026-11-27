@@ -1,15 +1,27 @@
 import { ImageSourcePropType, StyleSheet } from 'react-native';
-import { Image } from 'expo-image';
+import { Image, ImageContentFit } from 'expo-image';
 
 type Props = {
   imgSource: ImageSourcePropType;
   selectedImage?: string;
+  contentFit?: ImageContentFit;
 };
 
-export default function ImageViewer({ imgSource, selectedImage }: Props) {
+export default function ImageViewer({
+  imgSource,
+  selectedImage,
+  contentFit = 'cover',
+}: Props) {
   const imageSource = selectedImage ? { uri: selectedImage } : imgSource;
 
-  return <Image source={imageSource} style={styles.image} />;
+  return (
+    <Image
+      accessibilityLabel="Selected photo"
+      contentFit={contentFit}
+      source={imageSource}
+      style={styles.image}
+    />
+  );
 }
 
 const styles = StyleSheet.create({

@@ -5,19 +5,31 @@ type Props = {
   label: string;
   theme?: 'primary';
   onPress?: () => void;
+  disabled?: boolean;
 };
 
-export default function Button({ label, theme, onPress }: Props) {
+export default function Button({ label, theme, onPress, disabled = false }: Props) {
   if (theme === 'primary') {
     return (
-      <View
-        style={[
-          styles.buttonContainer,
-          { borderWidth: 4, borderColor: '#ffd33d', borderRadius: 18 },
-        ]}>
-        <Pressable style={[styles.button, { backgroundColor: '#fff' }]} onPress={onPress}>
-          <FontAwesome name="picture-o" size={18} color="#25292e" style={styles.buttonIcon} />
-          <Text style={[styles.buttonLabel, { color: '#25292e' }]}>{label}</Text>
+      <View style={styles.buttonContainer}>
+        <Pressable
+          accessibilityRole="button"
+          disabled={disabled}
+          onPress={onPress}
+          style={({ pressed }) => [
+            styles.button,
+            styles.primaryButton,
+            pressed && !disabled && styles.pressed,
+            disabled && styles.disabled,
+          ]}
+        >
+          <FontAwesome
+            name="picture-o"
+            size={18}
+            color="#0f172a"
+            style={styles.buttonIcon}
+          />
+          <Text style={[styles.buttonLabel, styles.primaryLabel]}>{label}</Text>
         </Pressable>
       </View>
     );
@@ -25,7 +37,17 @@ export default function Button({ label, theme, onPress }: Props) {
 
   return (
     <View style={styles.buttonContainer}>
-      <Pressable style={styles.button} onPress={(onPress)}>
+      <Pressable
+        accessibilityRole="button"
+        disabled={disabled}
+        onPress={onPress}
+        style={({ pressed }) => [
+          styles.button,
+          styles.secondaryButton,
+          pressed && !disabled && styles.pressed,
+          disabled && styles.disabled,
+        ]}
+      >
         <Text style={styles.buttonLabel}>{label}</Text>
       </Pressable>
     </View>
@@ -35,25 +57,43 @@ export default function Button({ label, theme, onPress }: Props) {
 const styles = StyleSheet.create({
   buttonContainer: {
     width: 320,
-    height: 68,
+    height: 56,
     marginHorizontal: 20,
     alignItems: 'center',
     justifyContent: 'center',
-    padding: 3,
   },
   button: {
-    borderRadius: 10,
+    borderRadius: 14,
     width: '100%',
     height: '100%',
     alignItems: 'center',
     justifyContent: 'center',
     flexDirection: 'row',
   },
+  primaryButton: {
+    backgroundColor: '#38bdf8',
+  },
+  secondaryButton: {
+    backgroundColor: '#1e293b',
+    borderWidth: 1,
+    borderColor: '#334155',
+  },
   buttonIcon: {
-    paddingRight: 8,
+    paddingRight: 10,
   },
   buttonLabel: {
-    color: '#fff',
-    fontSize: 16,
+    color: '#e2e8f0',
+    fontSize: 15,
+    fontWeight: '600',
+    letterSpacing: 0.2,
+  },
+  primaryLabel: {
+    color: '#0f172a',
+  },
+  pressed: {
+    opacity: 0.85,
+  },
+  disabled: {
+    opacity: 0.5,
   },
 });

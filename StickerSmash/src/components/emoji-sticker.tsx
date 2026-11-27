@@ -1,5 +1,10 @@
+import { useEffect } from 'react';
 import { Gesture, GestureDetector } from 'react-native-gesture-handler';
-import Animated, { useAnimatedStyle, useSharedValue, withSpring } from 'react-native-reanimated';
+import Animated, {
+  useAnimatedStyle,
+  useSharedValue,
+  withSpring,
+} from 'react-native-reanimated';
 import { ImageSourcePropType } from 'react-native';
 
 type Props = {
@@ -12,11 +17,17 @@ export default function EmojiSticker({ imageSize, stickerSource }: Props) {
   const translateX = useSharedValue(0);
   const translateY = useSharedValue(0);
 
+  useEffect(() => {
+    scaleImage.value = imageSize;
+    translateX.value = 0;
+    translateY.value = 0;
+  }, [stickerSource, imageSize]);
+
   const doubleTap = Gesture.Tap()
     .numberOfTaps(2)
     .onStart(() => {
       if (scaleImage.value !== imageSize * 2) {
-        scaleImage.value = scaleImage.value * 2;
+        scaleImage.value = imageSize * 2;
       } else {
         scaleImage.value = Math.round(scaleImage.value / 2);
       }
@@ -29,7 +40,7 @@ export default function EmojiSticker({ imageSize, stickerSource }: Props) {
     };
   });
 
-  const drag = Gesture.Pan().onChange(event => {
+  const drag = Gesture.Pan().onChange((event) => {
     translateX.value += event.changeX;
     translateY.value += event.changeY;
   });
@@ -47,16 +58,16 @@ export default function EmojiSticker({ imageSize, stickerSource }: Props) {
     };
   });
 
+  const combinedGesture = Gesture.Simultaneous(drag, doubleTap);
+
   return (
-    <GestureDetector gesture={drag}>
-      <Animated.View style={[containerStyle, { top: -350 }]}>
-        <GestureDetector gesture={doubleTap}>
-          <Animated.Image
-            source={stickerSource}
-            resizeMode="contain"
-            style={[{ width: imageSize, height: imageSize }, imageStyle]}
-          />
-        </GestureDetector>
+    <GestureDetector gesture={combinedGesture}>
+      <Animated.View style={[containerStyle, { top: -220 }]}>
+        <Animated.Image
+          source={stickerSource}
+          resizeMode="contain"
+          style={[{ width: imageSize, height: imageSize }, imageStyle]}
+        />
       </Animated.View>
     </GestureDetector>
   );

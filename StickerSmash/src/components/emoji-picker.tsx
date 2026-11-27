@@ -9,44 +9,66 @@ type Props = PropsWithChildren<{
 
 export default function EmojiPicker({ isVisible, children, onClose }: Props) {
   return (
-    <View>
-      <Modal animationType="slide" transparent={true} visible={isVisible}>
-        <View style={styles.modalContent}>
-          <View style={styles.titleContainer}>
-            <Text style={styles.title}>Choose a sticker</Text>
-            <Pressable onPress={onClose}>
-              <MaterialIcons name="close" color="#fff" size={22} />
-            </Pressable>
-          </View>
-          {children}
+    <Modal
+      animationType="slide"
+      transparent={true}
+      visible={isVisible}
+      onRequestClose={onClose}
+    >
+      <View style={styles.modalContent}>
+        <View style={styles.titleContainer}>
+          <Text style={styles.title}>Choose a sticker</Text>
+          <Pressable
+            accessibilityRole="button"
+            accessibilityLabel="Close sticker picker"
+            onPress={onClose}
+            style={({ pressed }) => [styles.closeButton, pressed && styles.pressed]}
+          >
+            <MaterialIcons name="close" color="#cbd5e1" size={20} />
+          </Pressable>
         </View>
-      </Modal>
-    </View>
+        <View style={styles.bodyContainer}>{children}</View>
+      </View>
+    </Modal>
   );
 }
 
 const styles = StyleSheet.create({
   modalContent: {
-    height: '25%',
+    height: '28%',
     width: '100%',
-    backgroundColor: '#25292e',
-    borderTopRightRadius: 18,
-    borderTopLeftRadius: 18,
+    backgroundColor: '#1e293b',
+    borderTopRightRadius: 22,
+    borderTopLeftRadius: 22,
+    borderTopWidth: 1,
+    borderColor: '#334155',
     position: 'absolute',
     bottom: 0,
   },
   titleContainer: {
-    height: '16%',
-    backgroundColor: '#464C55',
-    borderTopRightRadius: 10,
-    borderTopLeftRadius: 10,
+    height: 48,
+    backgroundColor: '#172033',
+    borderTopRightRadius: 22,
+    borderTopLeftRadius: 22,
     paddingHorizontal: 20,
     flexDirection: 'row',
     alignItems: 'center',
     justifyContent: 'space-between',
   },
   title: {
-    color: '#fff',
-    fontSize: 16,
+    color: '#f8fafc',
+    fontSize: 15,
+    fontWeight: '600',
+  },
+  closeButton: {
+    padding: 4,
+    borderRadius: 8,
+  },
+  bodyContainer: {
+    flex: 1,
+    justifyContent: 'center',
+  },
+  pressed: {
+    opacity: 0.7,
   },
 });
